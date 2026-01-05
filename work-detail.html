@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Detail - Designer Portfolio</title>
+    <!-- 引入Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Designer</a>
+            <ul class="nav-menu">
+                <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                <li><a href="index.html#work" class="nav-link">Portfolio</a></li>
+                <li><a href="index.html#experience" class="nav-link">About</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="菜单按钮">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 作品详情区 -->
+    <section class="work-detail-section">
+        <div class="container">
+            <div class="work-detail-header">
+                <h1 class="work-detail-title" id="work-title">Mobile App Interface Design</h1>
+                <p class="work-detail-category" id="work-category">UI/UX Design</p>
+            </div>
+            
+            <div class="work-detail-image">
+                <img src="https://picsum.photos/id/106/1200/800" alt="作品图片" id="work-image">
+            </div>
+            
+            <div class="work-detail-content">
+                <div class="work-detail-description">
+                    <h3>Project Overview</h3>
+                    <p id="work-overview">This is an interface design project for a health management mobile application, aimed at helping users better manage their healthy lives. The app includes core features such as diet tracking, exercise monitoring, and sleep analysis, with a clean and intuitive interface that allows users to easily understand their health status.</p>
+                    
+                    <h3>Design Concept</h3>
+                    <p id="work-idea">During the design process, we first conducted user research to understand the needs and usage habits of target users. Based on the research results, we determined a user-centered design philosophy, using a clear interface layout and intuitive interaction methods to allow users to quickly get started.</p>
+                    
+                    <p>We chose a fresh and natural color scheme, with green as the main color, symbolizing health and vitality. At the same time, we focused on information hierarchy design, using changes in font size, color, and spacing to allow users to easily obtain important information.</p>
+                    
+                    <h3>Implementation Process</h3>
+                    <p id="work-process">The project adopted an iterative design process, from initial concept design to final interface implementation, going through multiple rounds of user testing and optimization. During the design process, we used Figma for interface design and prototype production, working closely with the development team to ensure the perfect implementation of the design scheme.</p>
+                    
+                    <p>最终的设计成果不仅满足了用户的功能需求，还提供了良好的用户体验，得到了用户和客户的一致好评。</p>
+                </div>
+                
+                <div class="work-detail-info">
+                    <h4>Project Information</h4>
+                    <div class="info-item">
+                        <div class="info-label">Project Type</div>
+                        <div class="info-value" id="work-type">Mobile Application Design</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Client</div>
+                        <div class="info-value" id="work-client">Health Tech Co., Ltd.</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Design Period</div>
+                        <div class="info-value" id="work-time">March 2023 - May 2023</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Team Size</div>
+                        <div class="info-value" id="work-team">3 people (UI Designer, UX Designer, Product Manager)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Tools Used</div>
+                        <div class="info-value" id="work-tools">Figma, Sketch, Adobe XD</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="index.html#work" class="back-link">Back to Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3 class="footer-title">Contact Me</h3>
+                    <p class="footer-text">If you are interested in my work or have cooperation intentions, please feel free to contact me.</p>
+                    <p class="footer-email">Email: john.doe@example.com</p>
+                    <p class="footer-phone">Phone: +1 234 567 8901</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">Behance</a>
+                    <a href="#" class="social-link">Dribbble</a>
+                    <a href="#" class="social-link">Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2023 John Doe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="script.js"></script>
+    <script src="work-detail.js"></script>
+</body>
+</html>

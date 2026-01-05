@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设计师作品集</title>
+    <!-- 引入Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- 引入Cropper.js图片裁剪库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <!-- LeanCloud SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/leancloud-storage@4.17.0/dist/av-min.js"></script>
+    <script>
+      // 初始化 LeanCloud
+      AV.init({
+        appId: "sWBwihdNEqb117zt8OPHH659-gzGzoHsz",
+        appKey: "nwILtoZ9EWRP8a2mlDfLTJGk",
+        serverURL: "https://swbwihdn.lc-cn-n1-shared.com"
+      });
+      
+      // 暴露给全局作用域，供 script.js 使用
+      window.AV = AV;
+    </script>
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Designer</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#work" class="nav-link">Portfolio</a></li>
+                <li><a href="#experience" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-link master-link" id="masterLink">Master</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="菜单按钮">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <!-- 说明：Hero区域是页面顶部的主要展示区域，包含文字介绍和图片 -->
+    <!-- 修改提示：可以通过修改CSS中的.hero类来调整整个区域的高度和背景 -->
+    <section id="home" class="hero">
+        <div class="container mx-auto">
+            
+            <!-- 左侧文字内容 -->
+            <!-- 说明：左侧的个人介绍文字部分 -->
+            <!-- 修改提示：通过CSS中的.hero-text类可以调整文字区域的位置和宽度 -->
+            <div class="hero-text">
+                <!-- 主标题：设计师姓名 -->
+                <!-- 修改提示：修改这里的文字内容，或者在CSS中调整字体大小 -->
+                <h1 class="hero-title">Hello, I'm Xie 
+                    Cheng Yuan 👋</h1>
+                
+                <!-- 副标题：设计师简介 -->
+                <!-- 修改提示：修改这里的文字内容，或者在CSS中调整字体大小和颜色 -->
+                <p class="hero-subtitle">
+                    A designer crafting digital experiences at the intersection of design and technology.
+                </p>
+                
+                <!-- 按钮区域 -->
+                <!-- 说明：包含"View My Work"和"About Me"两个按钮 -->
+                <div class="hero-buttons">
+                    <a href="#work" class="btn-primary">View My Work</a>
+                    <a href="#experience" class="btn-secondary">About Me</a>
+                </div>
+            </div>
+            
+            <!-- 右侧图片 -->
+            <!-- 说明：右侧的设计师图片 -->
+            <!-- 修改提示：通过CSS中的.hero-image类可以调整图片https://picsum.photos/id/1027/800/1067的位置和大小 -->
+            <div class="hero-image">
+                <img src="https://picsum.photos/id/1027/800/1067" alt="Ada Wang - Designer" id="heroImage">
+            </div>
+        </div>
+    </section>
+
+    <!-- Master模态框 - 密码验证 -->
+    <!-- 说明：用于验证master身份的密码输入框 -->
+    <div id="masterModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Master Access</h3>
+            <p>Please enter the password to access the master controls:</p>
+            <input type="password" id="passwordInput" placeholder="Enter password">
+            <button id="verifyPassword">Submit</button>
+            <div id="passwordError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- 图片上传模态框 -->
+    <!-- 说明：用于上传自定义Hero区图片的界面 -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Change Hero Image</h3>
+            <p>Upload a new image for the Hero section:</p>
+            <input type="file" id="imageUpload" accept="image/*">
+            
+            <!-- 图片预览和裁剪区域 -->
+            <div id="imagePreview" class="image-preview">
+                <!-- 裁剪容器 -->
+                <div id="cropContainer" class="crop-container">
+                    <img id="cropImage" src="" alt="Crop Image">
+                </div>
+            </div>
+            
+            <!-- 裁剪操作按钮 -->
+            <div class="crop-controls">
+                <button id="cropButton" class="btn-primary">Crop & Save</button>
+                <button id="cancelCrop" class="btn-secondary">Cancel</button>
+            </div>
+            
+            <div id="uploadMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- 作品展示区 -->
+    <section id="work" class="work-section">
+        <div class="container">
+            <h2 class="section-title">Featured Works</h2>
+        <div class="work-grid">
+                <div class="work-card">
+                    <a href="work-detail.html?id=1">
+                        <div class="work-image">
+                            <img src="https://picsum.photos/id/106/800/600" alt="作品1" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Mobile App Interface Design</h3>
+                <p class="work-description">Interface design for a health management APP, focusing on user experience and visual aesthetics.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="work-card">
+                    <a href="work-detail.html?id=2">
+                        <div class="work-image">
+                            <img src="https://picsum.photos/id/119/800/600" alt="作品2" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Brand Visual Identity System</h3>
+                <p class="work-description">Complete brand identity system designed for a startup, including logo, color palette and application guidelines.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="work-card">
+                    <a href="work-detail.html?id=3">
+                        <div class="work-image">
+                            <img src="https://picsum.photos/id/145/800/600" alt="作品3" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Web Design</h3>
+                <p class="work-description">Responsive corporate website design integrating modern design trends and excellent user experience.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="work-card">
+                    <a href="work-detail.html?id=4">
+                        <div class="work-image">
+                            <img src="https://picsum.photos/id/156/800/600" alt="作品4" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Packaging Design</h3>
+                <p class="work-description">Eco-friendly product packaging design focusing on sustainability and visual appeal.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="work-card">
+                    <a href="work-detail.html?id=5">
+                        <div class="work-image">
+                            <img src="https://picsum.photos/id/160/800/600" alt="作品5" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Illustration Design</h3>
+                <p class="work-description">Illustration series created for children's books with lively and interesting style.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="work-card">
+                    <a href="work-detail.html?id=6">
+                        <div class="work-image">
+                            <img src="https://picsum.photos/id/175/800/600" alt="作品6" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">Interactive Prototype Design</h3>
+                <p class="work-description">Interactive prototype design for a complex e-commerce platform, optimizing user shopping流程.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经验背景区 -->
+    <section id="experience" class="experience-section">
+        <div class="container">
+            <h2 class="section-title">Experience & Education</h2>
+        <div class="timeline">
+                <!-- 教育经历 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Master of Visual Communication Design</h3>
+                        <p class="timeline-subtitle">China Academy of Art | 2018-2021</p>
+                        <p class="timeline-description">Majored in UI/UX design, research focus on user experience optimization and interaction design.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Bachelor of Visual Communication Design</h3>
+                        <p class="timeline-subtitle">Central Academy of Fine Arts | 2014-2018</p>
+                        <p class="timeline-description">Systematically studied design fundamentals and practical skills, developed solid design foundation.</p>
+                    </div>
+                </div>
+                <!-- Work Experience -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Senior UI/UX Designer</h3>
+                        <p class="timeline-subtitle">Tech Co., Ltd. | 2021-Present</p>
+                        <p class="timeline-description">Responsible for interface design and user experience optimization of core products, leading design team to complete multiple important projects.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">UI Designer</h3>
+                        <p class="timeline-subtitle">Internet Company | 2019-2021</p>
+                        <p class="timeline-description">Participated in interface design for mobile applications and websites, closely cooperated with development team to ensure perfect implementation of design solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3 class="footer-title">Contact Me</h3>
+                    <p class="footer-text">If you are interested in my work or have cooperation intentions, please feel free to contact me.</p>
+                    <p class="footer-email">Email: designer@example.com</p>
+                    <p class="footer-phone">Phone: +86 123 4567 8910</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">Behance</a>
+                    <a href="#" class="social-link">Dribbble</a>
+                    <a href="#" class="social-link">Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2023 John Doe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="script.js"></script>
+</body>
+</html>

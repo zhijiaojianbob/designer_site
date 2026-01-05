@@ -1,0 +1,973 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 全局变量 */
+:root {
+    --primary-color: #000;
+    --secondary-color: #333;
+    --tertiary-color: #666;
+    --light-gray: #f5f5f5;
+    --white: #fff;
+    --accent-color: #007bff;
+    --transition: all 0.3s ease;
+    --font-family: 'Inter', sans-serif;
+}
+
+/* 基本样式 */
+body {
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--secondary-color);
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 导航栏样式 */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+    margin-left: -80px; /* 将logo向左移动 */
+    margin-right: 80px; /* 增加logo与导航菜单之间的间距 */
+}
+
+.logo:hover {
+    color: var(--accent-color);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin-left: auto;
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--secondary-color);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* 移动端菜单按钮 */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 5px auto;
+    transition: var(--transition);
+}
+
+/* Hero区样式 */
+/* 说明：整个Hero区域的基础样式 */
+/* 修改提示：可以调整height来改变区域高度，padding调整内边距 */
+.hero {
+    height: 100vh;           /* Hero区域高度，100vh表示占满整个视口高度 */
+    padding: 0px 70px;         /* 左右内边距，单位是像素 */
+    background-color: #fff;  /* 背景颜色，可以改为其他颜色值 */
+    position: relative;      /* 设置为相对定位，作为内部绝对定位元素的参考 */
+    overflow: hidden;        /* 隐藏超出区域的内容 */
+}
+
+/* Hero区域容器 */
+/* 说明：Hero区域内部的容器，控制内容的最大宽度 */
+/* 修改提示：可以调整max-width来改变内容的最大宽度 */
+.hero .container {
+    max-width: 1200px;       /* 容器的最大宽度，单位是像素 */
+    margin: 0 auto;          /* 水平居中 */
+    height: 100%;            /* 高度占满父容器 */
+    position: relative;      /* 设置为相对定位 */
+}
+
+/* Hero区域左侧文字内容 */
+/* 说明：左侧的个人介绍文字部分 */
+/* 修改提示：可以调整top、left、width等属性来改变位置和宽度 */
+.hero-text {
+    position: absolute;      /* 设置为绝对定位，可以自由调整位置 */
+    top: 50%;                /* 垂直位置：距离顶部50% */
+    left: -120px;                 /* 水平位置：距离左侧0 */
+    transform: translateY(-50%); /* 向上移动自身高度的50%，实现垂直居中 */
+    width: 50%;              /* 宽度占容器的50% */
+    max-width: 600px;        /* 最大宽度，防止文字太宽 */
+    z-index: 10;             /* 层叠顺序，确保文字显示在图片上方 */
+    padding: -20px 20px;         /* 左右内边距 */
+}
+
+/* Hero区域主标题 */
+/* 说明：设计师姓名的标题 */
+/* 修改提示：可以调整font-size来改变字体大小，color改变颜色 */
+.hero-title {
+    font-size: 70px;         /* 字体大小，单位是像素 */
+    font-weight: bold;       /* 字体粗细 */
+    margin-bottom: 20px;     /* 与下面元素的间距 */
+    color: #000;             /* 字体颜色 */
+    line-height: 1.2;        /* 行高，确保文字不拥挤 */
+}
+
+/* Hero区域副标题 */
+/* 说明：设计师简介的文字 */
+/* 修改提示：可以调整font-size来改变字体大小，color改变颜色 */
+.hero-subtitle {
+    font-size: 18px;         /* 字体大小，单位是像素 */
+    line-height: 1.6;        /* 行高，让文字更易读 */
+    color: #212326;          /* 字体颜色，深灰色 */
+    margin-bottom: 30px;     /* 与下面元素的间距 */
+}
+
+/* Hero区域按钮容器 */
+/* 说明：包含两个按钮的容器 */
+/* 修改提示：可以调整margin-top来改变与上面元素的间距 */
+.hero-buttons {
+    display: flex;           /* 使用flex布局，让按钮水平排列 */
+    gap: 16px;               /* 按钮之间的间距 */
+    flex-wrap: wrap;         /* 当空间不足时，按钮自动换行 */
+}
+
+/* 主要按钮样式 */
+/* 说明："View My Work"按钮的样式 */
+/* 修改提示：可以调整padding、font-size、background-color等属性 */
+.btn-primary {
+    padding: 10px 30px;      /* 内边距，上下10px，左右30px */
+    font-size: 16px;         /* 字体大小 */
+    font-weight: 500;        /* 字体粗细 */
+    color: #fff;             /* 字体颜色，白色 */
+    background-color: #000;  /* 背景颜色，黑色 */
+    text-decoration: none;   /* 去除下划线 */
+    border-radius: 5px;      /* 圆角，让按钮更柔和 */
+    transition: background-color 0.3s; /* 背景颜色变化的过渡效果 */
+}
+
+/* 主要按钮悬停效果 */
+/* 说明：鼠标悬停在主要按钮上时的样式 */
+.btn-primary:hover {
+    background-color: #333;  /* 悬停时的背景颜色，深灰色 */
+}
+
+/* 次要按钮样式 */
+/* 说明："About Me"按钮的样式 */
+/* 修改提示：可以调整padding、font-size、border等属性 */
+.btn-secondary {
+    padding: 10px 30px;      /* 内边距，上下10px，左右30px */
+    font-size: 16px;         /* 字体大小 */
+    font-weight: 500;        /* 字体粗细 */
+    color: #000;             /* 字体颜色，黑色 */
+    background-color: #fff;  /* 背景颜色，白色 */
+    border: 1px solid #ccc;  /* 边框，灰色 */
+    text-decoration: none;   /* 去除下划线 */
+    border-radius: 5px;      /* 圆角，让按钮更柔和 */
+    transition: background-color 0.3s; /* 背景颜色变化的过渡效果 */
+}
+
+/* 次要按钮悬停效果 */
+/* 说明：鼠标悬停在次要按钮上时的样式 */
+.btn-secondary:hover {
+    background-color: #f5f5f5; /* 悬停时的背景颜色，浅灰色 */
+}
+
+/* Hero区域右侧图片 */
+/* 说明：右侧的设计师图片 */
+/* 修改提示：可以调整top、right、width等属性来改变位置和宽度 */
+.hero-image {
+    position: absolute;      /* 设置为绝对定位，可以自由调整位置 */
+    top: 50%;   
+    transform: translateY(-50%);               /* 垂直位置：距离顶部0 */
+    right: -30px;                /* 水平位置：距离右侧0 */
+    width: 50%;              /* 宽度占容器的50% */
+    height: 60%;            /* 高度占满父容器 */
+    overflow: hidden;        /* 隐藏超出容器的内容 */
+}
+
+/* Hero区域图片样式 */
+/* 说明：图片的样式 */
+/* 修改提示：可以调整object-fit来改变图片的裁剪方式 */
+.hero-image img {
+    width: 100%;             /* 宽度占满父容器 */
+    height: 100%;            /* 高度占满父容器 */
+    object-fit: cover;       /* 图片裁剪方式：覆盖整个容器，保持比例 */
+    border-radius: 8px;      /* 图片圆角 */
+}
+
+/* 响应式设计 - 平板和手机设备 */
+/* 说明：当屏幕宽度小于768px时的样式 */
+@media (max-width: 768px) {
+    /* Hero区域 */
+    /* 修改提示：在小屏幕上可以调整Hero区域的高度 */
+    .hero {
+        height: auto;        /* 高度自适应内容 */
+        min-height: 100vh;   /* 最小高度保持占满视口 */
+        padding: 40px 0;     /* 增加上下内边距 */
+    }
+    
+    /* Hero区域左侧文字内容 */
+    /* 修改提示：在小屏幕上文字区域改为相对定位，居中显示 */
+    .hero-text {
+        position: relative;  /* 改为相对定位 */
+        top: 0;              /* 重置位置 */
+        left: 0;             /* 重置位置 */
+        transform: none;     /* 重置变换 */
+        width: 100%;         /* 宽度占满容器 */
+        text-align: center;  /* 文字居中 */
+        margin-bottom: 30px; /* 与图片的间距 */
+    }
+    
+    /* Hero区域主标题 */
+    /* 修改提示：在小屏幕上可以调整标题字体大小 */
+    .hero-title {
+        font-size: 48px;     /* 减小字体大小 */
+    }
+    
+    /* Hero区域副标题 */
+    /* 修改提示：在小屏幕上可以调整副标题字体大小 */
+    .hero-subtitle {
+        font-size: 16px;     /* 减小字体大小 */
+    }
+    
+    /* Hero区域按钮容器 */
+    /* 修改提示：在小屏幕上按钮可以垂直排列 */
+    .hero-buttons {
+        justify-content: center; /* 按钮居中 */
+    }
+    
+    /* Hero区域右侧图片 */
+    /* 修改提示：在小屏幕上图片区域改为相对定位，居中显示 */
+    .hero-image {
+        position: relative;  /* 改为相对定位 */
+        top: 0;              /* 重置位置 */
+        right: 0;            /* 重置位置 */
+        width: 100%;         /* 宽度占满容器 */
+        height: 50vh;        /* 设置固定高度 */
+        margin: 0 auto;      /* 水平居中 */
+    }
+}
+
+/* 响应式设计调整 - 其他区域 */
+/* 说明：这些是其他区域在小屏幕上的样式调整 */
+@media (max-width: 768px) {
+    /* Flex布局调整 */
+    .md\:flex-row {
+        flex-direction: column;
+    }
+    
+    /* 宽度调整 */
+    .md\:w-1\/2,
+    .md\:w-2\/5,
+    .md\:w-3\/5 {
+        width: 100%;
+    }
+    
+    /* 间距调整 */
+    .gap-12 {
+        gap: 2rem;
+    }
+}
+
+/* 模态框样式 */
+/* 说明：覆盖整个屏幕的半透明背景 */
+.modal {
+    display: none; /* 默认隐藏 */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(255, 255, 255, 0.5); /* 半透明黑色背景 */
+    backdrop-filter: blur(5px); /* 背景模糊效果 */
+}
+
+/* 模态框内容 */
+/* 说明：居中显示的白色内容框 */
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+/* 模态框滑入动画 */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 关闭按钮 */
+/* 说明：模态框右上角的关闭按钮 */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 模态框标题 */
+.modal-content h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* 模态框段落 */
+.modal-content p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* 密码输入框 */
+#passwordInput,
+#imageUpload {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* 按钮样式 */
+#verifyPassword,
+#saveImage {
+    background-color: #000;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#verifyPassword:hover,
+#saveImage:hover {
+    background-color: #333;
+}
+
+/* 错误消息样式 */
+.error-message {
+    color: #ff3860;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* 消息样式 */
+.message {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* 裁剪功能相关样式 */
+/* 说明：用于图片裁剪功能的样式 */
+/* 修改提示：可以调整crop-container的尺寸和位置 */
+.crop-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    margin: 20px 0;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+}
+
+/* 裁剪图片样式 */
+/* 说明：裁剪区域内图片的样式 */
+/* 修改提示：默认情况下，Cropper.js会自动处理图片大小 */
+.crop-container img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 裁剪控制按钮样式 */
+/* 说明：裁剪功能的操作按钮样式 */
+/* 修改提示：可以调整按钮的间距和布局 */
+.crop-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* 图片预览样式 */
+.image-preview {
+    width: 100%;
+    height: 200px;
+    margin: 15px 0;
+    border: 2px dashed #ddd;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #f9f9f9;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Master链接样式 */
+.master-link {
+    font-weight: bold;
+    color: #000;
+    border: 1px solid #000;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.master-link:hover {
+    background-color: #000;
+    color: white;
+}
+
+/* 通用区块样式 */
+.section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* 作品展示区样式 */
+.work-section {
+    padding: 100px 0;
+    background-color: var(--light-gray);
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.work-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.work-card a {
+    display: block;
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.work-image {
+    position: relative;
+    overflow: hidden;
+    padding-top: 75%; /* 4:3 比例 */
+}
+
+.work-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.work-card:hover .work-image img {
+    transform: scale(1.05);
+}
+
+.work-info {
+    padding: 25px;
+}
+
+.work-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.work-description {
+    font-size: 14px;
+    color: var(--tertiary-color);
+    line-height: 1.6;
+}
+
+/* 经验背景区样式 */
+.experience-section {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--light-gray);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-content {
+    position: relative;
+    width: 45%;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.timeline-content:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--white);
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-content::before {
+    right: -10px;
+    transform: translateX(50%);
+}
+
+.timeline-item:nth-child(even) .timeline-content::before {
+    left: -10px;
+    transform: translateX(-50%);
+}
+
+.timeline-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.timeline-subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timeline-description {
+    font-size: 14px;
+    color: var(--tertiary-color);
+    line-height: 1.6;
+}
+
+/* 页脚样式 */
+.footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 80px 0 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-title {
+    font-size: 24px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.footer-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.footer-email, .footer-phone {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+}
+
+.footer-social {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-link {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+    text-align: center;
+}
+
+.copyright {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 作品详情页样式 */
+.work-detail-section {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.work-detail-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.work-detail-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.work-detail-category {
+    font-size: 14px;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.work-detail-image {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.work-detail-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.work-detail-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.work-detail-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--secondary-color);
+}
+
+.work-detail-description h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    margin-top: 40px;
+}
+
+.work-detail-description p {
+    margin-bottom: 20px;
+}
+
+.work-detail-info {
+    background-color: var(--light-gray);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.work-detail-info h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.info-item {
+    margin-bottom: 20px;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tertiary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 14px;
+    color: var(--secondary-color);
+}
+
+.back-link {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--tertiary-color);
+    text-decoration: none;
+    margin-top: 50px;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.back-link::before {
+    content: '← ';
+    margin-right: 5px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    /* 导航栏响应式 */
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--white);
+        text-align: center;
+        transition: var(--transition);
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* 时间线响应式 */
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-content {
+        width: calc(100% - 60px);
+        left: 40px !important;
+        text-align: left !important;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content::before {
+        left: -10px;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    /* 作品详情页响应式 */
+    .work-detail-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* 页脚响应式 */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    /* 作品展示响应式 */
+    .work-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* 容器内边距调整 */
+    .container {
+        padding: 0 15px;
+    }
+
+    /* 区块内边距调整 */
+    .work-section, .experience-section, .work-detail-section {
+        padding: 60px 0;
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--tertiary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--secondary-color);
+}
+
+/* 动画类 */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition);
+}
+
+.fade-in.active {
+    opacity: 1;
+    transform: translateY(0);
+}
